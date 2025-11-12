@@ -4,13 +4,13 @@ import java.util.List;
 import java.util.Optional;
 
 public interface Dao<T, K> {
-	K create(T t);
+	K crear(T t);
 
-	Optional<T> findById(K id);
+	Optional<T> encontrarPorId(K id);
 
-	List<T> findAll();
+	List<T> encontrarTodos();
 
-	boolean update(T t);
+	boolean actualizar(T t);
 
-	boolean delete(K id);
+	boolean borrar(K id);
 }

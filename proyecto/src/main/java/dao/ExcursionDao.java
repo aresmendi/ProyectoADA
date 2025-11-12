@@ -15,7 +15,7 @@ import model.Excursion;
 public class ExcursionDao implements Dao<Excursion, Integer> {
 
 	@Override
-	public Integer create(Excursion t) {
+	public Integer crear(Excursion t) {
 		// TODO Auto-generated method stub
 		if (t == null)
 			throw new IllegalArgumentException("Excursión no puede ser null");
@@ -55,9 +55,9 @@ public class ExcursionDao implements Dao<Excursion, Integer> {
 	}
 
 	@Override
-	public Optional<Excursion> findById(Integer id) {
+	public Optional<Excursion> encontrarPorId(Integer id) {
 		// TODO Auto-generated method stub
-		String sql = "SELECT e.id, e.destino, e.duracion, e.fecha, e.importe, e.idGrupo, g.nombre AS grupoNombre, e.estado"
+		String sql = "SELECT e.id, e.destino, e.duracion, e.fecha, e.importe, e.idGrupo, g.nombre AS grupoNombre, e.estado "
 				+ "FROM excursiones e " + "LEFT JOIN grupos g ON e.idGrupo = g.id " + "WHERE e.id = ?";
 		try (Connection con = Conexion.get(); PreparedStatement ps = con.prepareStatement(sql)) {
 			ps.setInt(1, id);
@@ -76,9 +76,9 @@ public class ExcursionDao implements Dao<Excursion, Integer> {
 	}
 
 	@Override
-	public List<Excursion> findAll() {
+	public List<Excursion> encontrarTodos() {
 		// TODO Auto-generated method stub
-		String sql = "SELECT e.id, e.destino, e.duracion, e.fecha, e.importe, e.idGrupo, g.nombre AS grupoNombre, e.estado"
+		String sql = "SELECT e.id, e.destino, e.duracion, e.fecha, e.importe, e.idGrupo, g.nombre AS grupoNombre, e.estado "
 				+ "FROM excursiones e " + "LEFT JOIN grupos g ON e.idGrupo = g.id";
 		List<Excursion> lista = new ArrayList<>();
 		try (Connection con = Conexion.get();
@@ -96,27 +96,16 @@ public class ExcursionDao implements Dao<Excursion, Integer> {
 	}
 
 	@Override
-	public boolean update(Excursion t) {
+	public boolean actualizar(Excursion t) {
 		// TODO Auto-generated method stub
-		String sql = "UPDATE excursiones SET destino = ?, duracion = ?, fecha = ?, importe = ?, idGrupo = ?, estado = ? WHERE id = ?";
+		String sql = "UPDATE excursiones SET fecha = ? WHERE id = ?";
 
 		try (Connection con = Conexion.get(); PreparedStatement ps = con.prepareStatement(sql)) {
 
-			ps.setString(1, t.getDestino());
-			ps.setInt(2, t.getDuracion());
-			ps.setDate(3, t.getFecha());
-			ps.setInt(4, t.getImporte());
-			ps.setInt(5, t.getIdGrupo());
-			ps.setString(6, t.getEstado());
-			ps.setInt(7, t.getId());
+			ps.setDate(1, t.getFecha());
+			ps.setInt(2, t.getId());
 
 			int rows = ps.executeUpdate();
-
-			// Actualizar profesores: eliminar antiguos e insertar nuevos
-			if (rows == 1 && t.getIdsProfesores() != null) {
-				eliminarProfesores(con, t.getId());
-				insertarProfesores(con, t.getId(), t.getIdsProfesores());
-			}
 
 			return rows == 1;
 
@@ -126,7 +115,7 @@ public class ExcursionDao implements Dao<Excursion, Integer> {
 	}
 
 	@Override
-	public boolean delete(Integer id) {
+	public boolean borrar(Integer id) {
 		// TODO Auto-generated method stub
 		// Primero eliminamos la relación con los profesores
 		try (Connection con = Conexion.get()) {
@@ -142,13 +131,28 @@ public class ExcursionDao implements Dao<Excursion, Integer> {
 			throw new RuntimeException("Error eliminando excursión", e);
 		}
 	}
-	
-	public List<Excursion> findByDateRange(Date inicio, Date fin){
+
+	public boolean finalizar(Integer id) {
+		String sql = "UPDATE excursiones SET estado = ? WHERE id = ?";
+		try (Connection con = Conexion.get(); PreparedStatement ps = con.prepareStatement(sql)) {
+			ps.setString(1, "Finalizada");
+			ps.setInt(2, id);
+			int rows = ps.executeUpdate();
+			return rows == 1;
+		} catch (SQLException e) {
+			throw new RuntimeException("Error actualizando excursión", e);
+		}
+	}
+
+	public List<Excursion> encontrarPorRatioFecha(Date inicio, Date fin) {
 		List<Excursion> lista = new ArrayList<>();
-		String sql = "SELECT * FROM excursiones WHERE fecha BETWEEN ? AND ?";
+		String sql = "SELECT e.id, e.destino, e.duracion, e.fecha, e.importe, e.idGrupo, g.nombre AS grupoNombre, e.estado "
+				+ "FROM excursiones e " + "LEFT JOIN grupos g ON e.idGrupo = g.id WHERE e.fecha BETWEEN ? AND ? AND e.estado IS NOT NULL";
 		try (Connection con = Conexion.get();
-				PreparedStatement ps = con.prepareStatement(sql);
-				ResultSet rs = ps.executeQuery()) {
+				PreparedStatement ps = con.prepareStatement(sql);) {
+			ps.setDate(1, inicio);
+			ps.setDate(2, fin);
+			ResultSet rs = ps.executeQuery();
 			while (rs.next()) {
 				Excursion excursion = map(rs);
 				cargarProfesores(con, excursion);

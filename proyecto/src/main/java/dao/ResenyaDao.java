@@ -17,7 +17,7 @@ import java.util.List;
 public class ResenyaDao implements DaoMongo<Resenya, Document> {
 
     @Override
-    public Document create(Resenya t) {
+    public Document crear(Resenya t) {
         if (t == null) 
             throw new IllegalArgumentException("Reseña no puede ser nulo");
         

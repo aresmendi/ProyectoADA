@@ -14,7 +14,7 @@ import model.ProfesorAcomp;
 public class ProfesorAcompDao implements Dao<ProfesorAcomp, Integer> {
 
 	@Override
-	public Integer create(ProfesorAcomp t) {
+	public Integer crear(ProfesorAcomp t) {
 		// TODO Auto-generated method stub
 		if (t == null)
 			throw new IllegalArgumentException("Profesor acompañante no puede ser null");
@@ -44,7 +44,7 @@ public class ProfesorAcompDao implements Dao<ProfesorAcomp, Integer> {
 	}
 
 	@Override
-	public Optional<ProfesorAcomp> findById(Integer id) {
+	public Optional<ProfesorAcomp> encontrarPorId(Integer id) {
 		// TODO Auto-generated method stub
 
 		String sql = "SELECT p.id, p.nombre, p.apellidos, p.nacimiento, p.telf, pa.idExcur" + " FROM profesoresAcomp pa"
@@ -63,7 +63,7 @@ public class ProfesorAcompDao implements Dao<ProfesorAcomp, Integer> {
 	}
 
 	@Override
-	public List<ProfesorAcomp> findAll() {
+	public List<ProfesorAcomp> encontrarTodos() {
 		// TODO Auto-generated method stub
 		List<ProfesorAcomp> res = new ArrayList<>();
 		String sql = "SELECT p.id, p.nombre, p.apellidos, p.nacimiento, p.telf, pa.idExcur" + " FROM profesoresAcomp pa"
@@ -81,7 +81,7 @@ public class ProfesorAcompDao implements Dao<ProfesorAcomp, Integer> {
 	}
 
 	@Override
-	public boolean update(ProfesorAcomp t) {
+	public boolean actualizar(ProfesorAcomp t) {
 		// TODO Auto-generated method stub
 		String sql = "UPDATE profesoresAcomp SET idExcur=? WHERE idProf=?";
 
@@ -98,7 +98,7 @@ public class ProfesorAcompDao implements Dao<ProfesorAcomp, Integer> {
 	}
 
 	@Override
-	public boolean delete(Integer id) {
+	public boolean borrar(Integer id) {
 		// TODO Auto-generated method stub
 		String sql = "DELETE FROM profesoresAcomp WHERE id=?";
 		try (Connection con = Conexion.get(); PreparedStatement ps = con.prepareStatement(sql)) {
@@ -113,7 +113,7 @@ public class ProfesorAcompDao implements Dao<ProfesorAcomp, Integer> {
 	// Métodos adicionales
 
 	// Buscar profesores por excursión
-	public List<ProfesorAcomp> findByExcursion(Integer idExcursion) {
+	public List<ProfesorAcomp> encontrarPorExcursion(Integer idExcursion) {
 		List<ProfesorAcomp> res = new ArrayList<>();
 		String sql = "SELECT p.id, p.nombre, p.apellidos, p.nacimiento, p.telf, pa.idExcur" + " FROM profesoresAcomp pa"
 				+ "	JOIN profesores p ON pa.idProf = p.id" + " WHERE pa.idExcur = ?";
@@ -131,7 +131,7 @@ public class ProfesorAcompDao implements Dao<ProfesorAcomp, Integer> {
 	}
 
 	// Buscar excursiones de un profesor
-	public List<Integer> findExcursionesByProfesor(Integer idProf) {
+	public List<Integer> encontrarExcursionesPorProfesor(Integer idProf) {
 		List<Integer> res = new ArrayList<>();
 		String sql = "SELECT idExcur FROM profesoresAcomp WHERE idProf = ?";
 		try (Connection con = Conexion.get(); PreparedStatement ps = con.prepareStatement(sql)) {

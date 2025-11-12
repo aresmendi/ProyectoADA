@@ -58,16 +58,22 @@ public class Excursion {
 		this.estado = estado;
 	}
 
+	// Constructor para que una vez se ponga reseña se actualice el estado
+	public Excursion(Integer id, String estado) {
+		super();
+		this.id = id;
+		this.estado = estado;
+	}
+
 	public Excursion() {
 		super();
 	}
 
 	@Override
 	public String toString() {
-		return "Excursión [id=" + id + ", destino=" + destino + ", duracion=" + duracion + ", fecha=" + fecha
-				+ ", importe=" + importe + ", idsProfesores=" + idsProfesores + ", nombresProfesores="
-				+ nombresProfesores + ", idGrupo=" + idGrupo + ", grupoNombre=" + grupoNombre + ", estado=" + estado
-				+ "]";
+		return "Excursión con id=" + id + ",\n destino=" + destino + ",\n duracion=" + duracion + ",\n fecha=" + fecha
+				+ ",\n importe=" + importe + ",\n nombresProfesores=" + nombresProfesores + "\n grupoNombre=" + grupoNombre
+				+ ",\n estado=" + estado;
 	}
 
 	public Integer getId() {

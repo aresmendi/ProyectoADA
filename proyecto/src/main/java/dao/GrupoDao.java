@@ -13,7 +13,7 @@ import model.Grupo;
 public class GrupoDao implements Dao<Grupo, Integer> {
 
 	@Override
-	public Integer create(Grupo t) {
+	public Integer crear(Grupo t) {
 
 		// TODO Auto-generated method stub
 		if (t == null)
@@ -45,7 +45,7 @@ public class GrupoDao implements Dao<Grupo, Integer> {
 	}
 
 	@Override
-	public Optional<Grupo> findById(Integer id) {
+	public Optional<Grupo> encontrarPorId(Integer id) {
 		// TODO Auto-generated method stub
 		String sql = "SELECT id, nombre, etapa, numAlu FROM grupos WHERE id = ?";
 		try (Connection con = Conexion.get(); PreparedStatement ps = con.prepareStatement(sql)) {
@@ -62,7 +62,7 @@ public class GrupoDao implements Dao<Grupo, Integer> {
 	}
 
 	@Override
-	public List<Grupo> findAll() {
+	public List<Grupo> encontrarTodos() {
 		// TODO Auto-generated method stub
 		List<Grupo> res = new ArrayList<>();
 		String sql = "SELECT id, nombre, etapa, numAlu FROM grupos ORDER BY id";
@@ -79,7 +79,7 @@ public class GrupoDao implements Dao<Grupo, Integer> {
 	}
 
 	@Override
-	public boolean update(Grupo t) {
+	public boolean actualizar(Grupo t) {
 		// TODO Auto-generated method stub
 		String sql = "UPDATE grupos SET nombre=?, etapa=?,numAlu=? WHERE id=?";
 		try (Connection con = Conexion.get(); PreparedStatement ps = con.prepareStatement(sql)) {
@@ -95,7 +95,7 @@ public class GrupoDao implements Dao<Grupo, Integer> {
 	}
 
 	@Override
-	public boolean delete(Integer id) {
+	public boolean borrar(Integer id) {
 		// TODO Auto-generated method stub
 		String sql = "DELETE FROM grupos WHERE id=?";
 		try (Connection con = Conexion.get(); PreparedStatement ps = con.prepareStatement(sql)) {

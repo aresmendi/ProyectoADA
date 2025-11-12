@@ -1,5 +1,9 @@
 package controller;
 
+
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
 import exceptions.ReglaNegocioException;
 import view.ConsolaView;
 
@@ -36,7 +40,11 @@ public class MasterController {
 				case 8 -> excuController.listarPorRangoFecha();
 				case 9 -> reseController.resenyar();
 				case 10 -> reseController.filtrarPorPuntuacion();
-				case 11 -> view.info("¡Hasta la próxima!");
+				case 11 -> {
+					LocalDateTime ahora = LocalDateTime.now();
+					DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+					view.info("Adeu. Sesión finalizada a las " + ahora.format(fmt));
+				}
 				default -> view.error("Introduzca un número válido");
 				}
 			} catch (ReglaNegocioException e) {

@@ -17,7 +17,8 @@ public class ResenyaService {
 	
 	public Document crearResenya(Integer excuId, String comentario, int puntuacion) {
 		validarCamposComunes(excuId, comentario, puntuacion);
-		return dao.create(new Resenya(excuId, comentario, puntuacion));
+		edao.finalizar(excuId);
+		return dao.crear(new Resenya(excuId, comentario, puntuacion));
 	}
 	
 	public List<Resenya> buscarPorRangoPuntuacion(int min, int max){
@@ -27,7 +28,7 @@ public class ResenyaService {
 	
 	/** Métodos auxiliares */
 	private void validarCamposComunes(Integer excuId, String comentario, int puntuacion) {
-		if(excuId == null || !edao.findById(excuId).isPresent())
+		if(excuId == null || !edao.encontrarPorId(excuId).isPresent())
 			throw new ReglaNegocioException("El Id de la excursion no existe");
 		if(comentario == null || comentario.isBlank()) 
 			throw new ReglaNegocioException("El comentario es obligatorio");

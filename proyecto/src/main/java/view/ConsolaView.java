@@ -19,11 +19,11 @@ public class ConsolaView {
 	 * Muestra el menú principal y devuelve la opción seleccionada por el usuario.
 	 */
 	public int menu() {
-		System.out.println("1.Alta professor\n" + "2.Alta grup\n" + "3.Baixa grup\n" + "4.Alta excursió\n"
-				+ "5.Baixa excursió\n" + "6.Modificació excursió\n"
-				+ "7.Llistat total d’excursions amb els noms i cognoms dels professors responsables de cadascuna.\n"
-				+ "8.Llistat d’excursions finalitzades que s’han realitzat entre dues dates donades\n."
-				+ "9.Fer ressenya\n" + "10.Llistat de ressenyes donat rang de puntuació.\n" + "11. Eixir");
+		System.out.println("1.Alta profesor\n" + "2.Alta grupo\n" + "3.Baja grupo\n" + "4.Alta excursión\n"
+				+ "5.Baja excursión\n" + "6.Modificación excursión\n"
+				+ "7.Lista total de excursiones con los nombres y apellidos de los profesores responsables de cada una\n"
+				+ "8.Lista total de excursiones finalizadas que se han realizado entre dos fechas dadas\n"
+				+ "9.Hacer reseña\n" + "10.Lista de reseñas dado rango de puntuación.\n" + "11.Salir");
 		return leerEntero();
 	}
 

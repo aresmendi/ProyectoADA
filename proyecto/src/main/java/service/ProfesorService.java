@@ -14,17 +14,17 @@ public class ProfesorService {
 	// Crear nuevo profesor
 	public Integer crearProfesor(String nombre, String apellidos, Date nacimiento, int telf) {
 		validarCamposComunes(nombre, apellidos, nacimiento, telf);
-		return dao.create(new Profesor(nombre, apellidos, nacimiento, telf));
+		return dao.crear(new Profesor(nombre, apellidos, nacimiento, telf));
 	}
 
 	// Listar todos los profesores
 	public List<Profesor> listar() {
-		return dao.findAll();
+		return dao.encontrarTodos();
 	}
 
 	// Buscar profesor por id
 	public Optional<Profesor> obtenerPorId(Integer id) {
-		return dao.findById(id);
+		return dao.encontrarPorId(id);
 	}
 
 	// Actualizar profesor existente
@@ -32,13 +32,13 @@ public class ProfesorService {
 		if (id == null)
 			throw new ReglaNegocioException("Id válido requerido");
 		validarCamposComunes(nombre, apellidos, nacimiento, telf);
-		return dao.update(new Profesor(id, nombre, apellidos, nacimiento, telf));
+		return dao.actualizar(new Profesor(id, nombre, apellidos, nacimiento, telf));
 	}
 
 	public boolean borrar(Integer id) {
 		if (id == null)
 			throw new ReglaNegocioException("Id válido requerido");
-		return dao.delete(id);
+		return dao.borrar(id);
 	}
 
 	// Métodos auxiliares

@@ -14,7 +14,7 @@ import model.Profesor;
 public class ProfesorDao implements Dao<Profesor, Integer> {
 
 	@Override
-	public Integer create(Profesor t) {
+	public Integer crear(Profesor t) {
 		// TODO Auto-generated method stub
 		if (t == null)
 			throw new IllegalArgumentException("Profesor no puede ser null");
@@ -46,7 +46,7 @@ public class ProfesorDao implements Dao<Profesor, Integer> {
 	}
 
 	@Override
-	public Optional<Profesor> findById(Integer id) {
+	public Optional<Profesor> encontrarPorId(Integer id) {
 		// TODO Auto-generated method stub
 		String sql = "SELECT id, nombre, apellidos, nacimiento, telf FROM profesores WHERE id = ?";
 		try (Connection con = Conexion.get(); PreparedStatement ps = con.prepareStatement(sql)) {
@@ -63,7 +63,7 @@ public class ProfesorDao implements Dao<Profesor, Integer> {
 	}
 
 	@Override
-	public List<Profesor> findAll() {
+	public List<Profesor> encontrarTodos() {
 		// TODO Auto-generated method stub
 		List<Profesor> res = new ArrayList<>();
 		String sql = "SELECT id, nombre, apellidos, nacimiento, telf FROM profesores ORDER BY id";
@@ -80,7 +80,7 @@ public class ProfesorDao implements Dao<Profesor, Integer> {
 	}
 
 	@Override
-	public boolean update(Profesor t) {
+	public boolean actualizar(Profesor t) {
 		// TODO Auto-generated method stub
 		String sql = "UPDATE profesores SET nombre=?, apellidos=?,nacimiento=?,telf=? WHERE id=?";
 
@@ -100,7 +100,7 @@ public class ProfesorDao implements Dao<Profesor, Integer> {
 	}
 
 	@Override
-	public boolean delete(Integer id) {
+	public boolean borrar(Integer id) {
 		// TODO Auto-generated method stub
 		String sql = "DELETE FROM profesores WHERE id=?";
 		try (Connection con = Conexion.get(); PreparedStatement ps = con.prepareStatement(sql)) {

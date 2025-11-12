@@ -13,17 +13,17 @@ public class GrupoService {
 	// Crear nuevo grupo
 	public Integer crearGrupo(String nombre, String etapa, int numAlu) {
 		validarCamposComunes(nombre, etapa, numAlu);
-		return dao.create(new Grupo(nombre, etapa, numAlu));
+		return dao.crear(new Grupo(nombre, etapa, numAlu));
 	}
 
 	// Listar todos los grupos
 	public List<Grupo> listar() {
-		return dao.findAll();
+		return dao.encontrarTodos();
 	}
 
 	// Buscar grupo por id
 	public Optional<Grupo> obtenerPorId(Integer id) {
-		return dao.findById(id);
+		return dao.encontrarPorId(id);
 	}
 
 	// Actualizar grupo existente
@@ -31,14 +31,14 @@ public class GrupoService {
 		if (id == null)
 			throw new ReglaNegocioException("Id válido requerido");
 		validarCamposComunes(nombre, etapa, numAlu);
-		return dao.update(new Grupo(nombre, etapa, numAlu));
+		return dao.actualizar(new Grupo(nombre, etapa, numAlu));
 	}
 
 	// Borrar grupo
 	public boolean borrar(Integer id) {
 		if (id == null)
 			throw new ReglaNegocioException("Id válido requerido");
-		return dao.delete(id);
+		return dao.borrar(id);
 	}
 
 	/** Validaciones generales */
