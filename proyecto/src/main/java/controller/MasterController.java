@@ -8,16 +8,16 @@ public class MasterController {
 	private final ProfesorController profController;
 	private final GrupoController grupController;
 	private final ExcursionController excuController;
-	private final ProfesorAcompController profAcomController;
+	private final ResenyaController reseController;
 
 	public MasterController(ConsolaView view, ProfesorController profController, GrupoController grupController,
-			ExcursionController excuController, ProfesorAcompController profAcomController) {
+			ExcursionController excuController, ResenyaController reseController) {
 		super();
 		this.view = view;
 		this.profController = profController;
 		this.grupController = grupController;
 		this.excuController = excuController;
-		this.profAcomController = profAcomController;
+		this.reseController = reseController;
 	}
 
 	public void run() {
@@ -33,9 +33,9 @@ public class MasterController {
 				case 5 -> excuController.borrar();
 				case 6 -> excuController.actualizar();
 				case 7 -> excuController.listar(); // Revisar
-				// case 8 -> excuController.listarEntreDosFechas();
-				// case 9 -> hacerResenya();
-				// case 10 -> listarResenyasPorRangoDePuntuacion();
+				case 8 -> excuController.listarPorRangoFecha();
+				case 9 -> reseController.resenyar();
+				case 10 -> reseController.filtrarPorPuntuacion();
 				case 11 -> view.info("¡Hasta la próxima!");
 				default -> view.error("Introduzca un número válido");
 				}

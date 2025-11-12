@@ -1,6 +1,7 @@
 package dao;
 
 import java.sql.Connection;
+import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -140,6 +141,23 @@ public class ExcursionDao implements Dao<Excursion, Integer> {
 		} catch (SQLException e) {
 			throw new RuntimeException("Error eliminando excursión", e);
 		}
+	}
+	
+	public List<Excursion> findByDateRange(Date inicio, Date fin){
+		List<Excursion> lista = new ArrayList<>();
+		String sql = "SELECT * FROM excursiones WHERE fecha BETWEEN ? AND ?";
+		try (Connection con = Conexion.get();
+				PreparedStatement ps = con.prepareStatement(sql);
+				ResultSet rs = ps.executeQuery()) {
+			while (rs.next()) {
+				Excursion excursion = map(rs);
+				cargarProfesores(con, excursion);
+				lista.add(excursion);
+			}
+		} catch (SQLException e) {
+			throw new RuntimeException("Error buscando las excursiones en este rango", e);
+		}
+		return lista;
 	}
 
 	// ========== MÉTODOS AUXILIARES ==========

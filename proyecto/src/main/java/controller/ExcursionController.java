@@ -96,4 +96,10 @@ public class ExcursionController {
 		boolean ok = service.borrar(id);
 		view.info(ok ? "Excursión borrada correctamente" : "No se encontró ninguna excursión con ese ID");
 	}
+	
+	void listarPorRangoFecha() {
+		Date inicio = view.pedirFecha("Introduzca fecha de inicio del rango");
+		Date fin = view.pedirFecha("Introzca fecha de final del rango");
+		view.mostrarListaExcursiones(service.listarPorRangoFecha(inicio, fin));
+	}
 }

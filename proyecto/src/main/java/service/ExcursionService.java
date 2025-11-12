@@ -42,6 +42,12 @@ public class ExcursionService {
 			throw new ReglaNegocioException("Id válido requerido");
 		return edao.delete(id);
 	}
+	
+	public List<Excursion> listarPorRangoFecha(Date inicio, Date fin){
+		if(inicio.after(fin))
+			throw new ReglaNegocioException("El rango inicial no puede ser posterior al final");
+		return edao.findByDateRange(inicio, fin);
+	}
 
 	// Métodos auxiliares
 	private void validarCamposComunes(String destino, int duracion, Date fecha, int importe,

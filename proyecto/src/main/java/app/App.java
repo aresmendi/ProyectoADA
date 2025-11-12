@@ -3,12 +3,12 @@ package app;
 import controller.ExcursionController;
 import controller.GrupoController;
 import controller.MasterController;
-import controller.ProfesorAcompController;
 import controller.ProfesorController;
+import controller.ResenyaController;
 import service.ExcursionService;
 import service.GrupoService;
-import service.ProfesorAcompService;
 import service.ProfesorService;
+import service.ResenyaService;
 import view.ConsolaView;
 
 public class App {
@@ -22,11 +22,10 @@ public class App {
 		var profesorController = new ProfesorController(view, profesorService);
 		var excursionService = new ExcursionService();
 		var excursionController = new ExcursionController(view, excursionService, profesorService, grupoService);
-		var profesorAcomService = new ProfesorAcompService();
-		var profesorAcomController = new ProfesorAcompController(view, profesorAcomService, profesorService,
-				excursionService);
+		var resenyaService = new ResenyaService();
+		var resenyaController = new ResenyaController(view, resenyaService, excursionService);
 		var controller = new MasterController(view, profesorController, grupoController, excursionController,
-				profesorAcomController);
+				resenyaController);
 		controller.run();
 
 	}

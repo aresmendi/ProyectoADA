@@ -10,6 +10,7 @@ import model.Excursion;
 import model.Grupo;
 import model.Profesor;
 import model.ProfesorAcomp;
+import model.Resenya;
 
 public class ConsolaView {
 	private final Scanner sc = new Scanner(System.in);
@@ -95,6 +96,17 @@ public class ConsolaView {
 			profesoresAcom.forEach(System.out::println);
 		}
 	}
+	/**
+	 * Saca un listado de  reseñas
+	 */
+	public void mostrarListaResenyas(List<Resenya> resenyas) {
+		System.out.println("=== LISTADO DE RESEÑAS ===");
+		if (resenyas.isEmpty()) {
+			System.out.println("(sin registros)");
+		} else {
+			resenyas.forEach(System.out::println);
+		}
+	}
 
 	/**
 	 * Este metodo lo hacemos para sacar por pantalla los mensajes de información
@@ -131,7 +143,8 @@ public class ConsolaView {
 		while (true) {
 			String s = sc.nextLine().trim();
 			try {
-				return (Date) sdf.parse(s);
+				java.util.Date utilDate = sdf.parse(s);
+                return new java.sql.Date(utilDate.getTime());
 			} catch (ParseException e) {
 				System.out.print("Formato inválido. Introduce una fecha (dd/MM/yyyy): ");
 			}
