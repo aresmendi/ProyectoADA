@@ -98,7 +98,7 @@ public class ExcursionDao implements Dao<Excursion, Integer> {
 	@Override
 	public boolean actualizar(Excursion t) {
 		// TODO Auto-generated method stub
-		String sql = "UPDATE excursiones SET fecha = ? WHERE id = ?";
+		String sql = "UPDATE excursiones SET fecha = ? WHERE id = ? AND estado is null";
 
 		try (Connection con = Conexion.get(); PreparedStatement ps = con.prepareStatement(sql)) {
 
@@ -121,7 +121,7 @@ public class ExcursionDao implements Dao<Excursion, Integer> {
 		try (Connection con = Conexion.get()) {
 			eliminarProfesores(con, id);
 			// Después la excursión
-			String sql = "DELETE FROM excursiones WHERE id = ?";
+			String sql = "DELETE FROM excursiones WHERE id = ? AND estado is null";
 			try (PreparedStatement ps = con.prepareStatement(sql)) {
 				ps.setInt(1, id);
 				int rows = ps.executeUpdate();
